@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Mechanic Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #8b0000;
+            padding: 15px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white !important;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .navbar-brand img {
+            height: 45px;
+        }
+
+        .card-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container-fluid">
+
+        <div class="navbar-brand">
+            <img th:src="@{/images/logo garage.png}">
+            GARAGE PRO
+        </div>
+
+        <div class="ms-auto text-white d-flex align-items-center gap-3">
+
+            <a href="/mechanic/logout" class="btn btn-light btn-sm">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card-box">
+
+        <h4 class="mb-3">My Assigned Tasks</h4>
+
+        <table class="table table-hover">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vehicle</th>
+                <th>Issue</th>
+                <th>Status</th>
+                <th>Completed Date</th>
+                <th>Remarks (Spare Parts)</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="s : ${services}">
+
+                <td th:text="${s.id}"></td>
+
+                <td th:text="${s.vehicle.plateNumber}"></td>
+
+                <td th:text="${s.problemDescription}"></td>
+
+                <td th:text="${s.status}"></td>
+
+                <td th:text="${s.completedDate}"></td>
+
+                <td th:text="${s.remarks}"></td>
+
+                <td>
+
+                    <!-- IF COMPLETED → show disabled state -->
+                    <div th:if="${s.status == 'COMPLETED'}">
+                        <button class="btn btn-secondary btn-sm w-100" disabled>
+                            Completed
+                        </button>
+                    </div>
+                
+                    <!-- ELSE → allow update -->
+                    <form th:if="${s.status != 'COMPLETED'}"
+                          action="/mechanic/update"
+                          method="post">
+                
+                        <input type="hidden" name="serviceId" th:value="${s.id}">
+                
+                        <select name="status" class="form-select mb-2">
+                            <option value="PENDING">PENDING</option>
+                            <option value="IN_PROGRESS">IN PROGRESS</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                        </select>
+                
+                        <input type="text"
+                               name="remarks"
+                               class="form-control mb-2"
+                               placeholder="Spare parts / notes">
+                
+                        <button class="btn btn-success btn-sm w-100">
+                            Update
+                        </button>
+                
+                    </form>
+                
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

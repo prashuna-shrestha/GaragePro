@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Service Requests - Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        body {
+            background: #f4f6f9;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .navbar {
+            background: #8b0000;
+            padding: 15px;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: white !important;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+        }
+
+        .navbar-nav .nav-link {
+            color: white !important;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .card-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR (FIXED) ================= -->
+<nav class="navbar navbar-expand-lg">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="/admin/dashboard">
+            <img th:src="@{/images/logo garage.png}">
+            GARAGE PRO
+        </a>
+
+        <button class="navbar-toggler bg-light"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#adminNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="adminNavbar">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item"><a class="nav-link" href="/admin/dashboard">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/customers">Customers</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/mechanics">Mechanics</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/services">Service Requests</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/reports">Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="/admin/logout">Logout</a></li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- ================= TABLE ================= -->
+<div class="container mt-4">
+
+    <div class="card-box">
+
+        <h4 class="section-title">🚗 Service Requests</h4>
+
+        <table class="table table-hover">
+
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Vehicle</th>
+                <th>Issue</th>
+                <th>Status</th>
+                <th>Assigned Mechanic</th>
+                <th>Assign</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="s : ${services}">
+
+                <td th:text="${s.id}"></td>
+                <td th:text="${s.customer.name}"></td>
+                <td th:text="${s.vehicle.vehicleType}"></td>
+                <td th:text="${s.issue}"></td>
+                <td th:text="${s.status}"></td>
+
+                <td th:text="${s.mechanic != null ? s.mechanic.name : 'Not Assigned'}"></td>
+
+                <!-- FIXED ALIGNMENT -->
+                <td>
+                    <form action="/admin/services/assign"
+                          method="post"
+                          class="d-flex align-items-center gap-2">
+                
+                        <input type="hidden" name="serviceId" th:value="${s.id}">
+                
+                        <select name="mechanicId"
+                                class="form-select form-select-sm"
+                                th:disabled="${s.mechanic != null}">
+                
+                            <option th:each="m : ${mechanics}"
+                                    th:value="${m.id}"
+                                    th:text="${m.name}">
+                            </option>
+                
+                        </select>
+                
+                        <button class="btn btn-sm btn-success"
+                                th:disabled="${s.mechanic != null}">
+                            Assign
+                        </button>
+                
+                    </form>
+                </td>
+
+            </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

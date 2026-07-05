@@ -1,0 +1,209 @@
+body{
+    background: linear-gradient(to right, #ece9df, #f8f6f1);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ===========================
+   LEFT PANEL
+=========================== */
+
+.left-panel{
+    background: linear-gradient(
+        135deg,
+        #8b2222 0%,
+        #a93333 45%,
+        #6d0f0f 100%
+    );
+
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decorative circles */
+
+.left-panel::before{
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    top: -180px;
+    left: -180px;
+}
+
+.left-panel::after{
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+    bottom: -120px;
+    right: -120px;
+}
+
+/* Keep content above decorations */
+
+.logo,
+.title,
+.subtitle,
+.features{
+    position: relative;
+    z-index: 2;
+}
+
+/* ===========================
+   LOGO
+=========================== */
+
+.logo{
+    width: 280px;
+    padding: 15px;
+    background: rgba(255,255,255,0.10);
+    border-radius: 25px;
+
+    box-shadow:
+            0 20px 50px rgba(0,0,0,.30),
+            0 0 20px rgba(255,255,255,.08);
+
+    transition: all .3s ease;
+}
+
+.logo:hover{
+    transform: scale(1.03);
+}
+
+/* ===========================
+   TEXT
+=========================== */
+
+.title{
+    font-size: 55px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    text-shadow: 3px 3px 10px rgba(0,0,0,.25);
+}
+
+.subtitle{
+    color: #f2ece5;
+    font-weight: 300;
+    text-align: center;
+}
+
+.features{
+    font-size: 22px;
+    line-height: 45px;
+    color: #fff7ef;
+}
+
+/* ===========================
+   REGISTER CARD
+=========================== */
+
+.register-card{
+    width: 500px;
+    background: white;
+    padding: 50px;
+    border-radius: 25px;
+
+    box-shadow:
+            0 20px 60px rgba(0,0,0,.15);
+
+    transition: .3s;
+}
+
+.register-card:hover{
+    transform: translateY(-5px);
+}
+
+.register-card h2{
+    color: #8b2222;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* ===========================
+   INPUTS
+=========================== */
+
+.form-control{
+    height: 52px;
+    border-radius: 12px;
+    border: 1px solid #d8d8d8;
+    padding-left: 15px;
+    transition: .3s;
+}
+
+.form-control:focus{
+    border-color: #b63c3c;
+    box-shadow: 0 0 12px rgba(182,60,60,.25);
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.register-btn{
+    background: linear-gradient(
+            135deg,
+            #b63c3c,
+            #8b2222
+    );
+
+    color: white;
+    height: 55px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+
+    transition: .3s;
+}
+
+.register-btn:hover{
+    background: linear-gradient(
+            135deg,
+            #d85b5b,
+            #c44040
+    );
+
+    color: white;
+    transform: translateY(-2px);
+
+    box-shadow:
+            0 10px 20px rgba(139,34,34,.30);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:992px){
+
+    .left-panel{
+        padding: 40px 20px;
+    }
+
+    .logo{
+        width: 200px;
+    }
+
+    .title{
+        font-size: 40px;
+    }
+
+    .features{
+        font-size: 18px;
+        line-height: 35px;
+    }
+
+    .register-card{
+        width: 90%;
+        margin: 30px 0;
+        padding: 35px;
+    }
+
+}
